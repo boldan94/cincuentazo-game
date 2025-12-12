@@ -1,0 +1,7 @@
+/**
+    Global styles
+*/
+.selected{
+    -fx-border-color: #e8c900;
+    -fx-border-width: 2px;
+}

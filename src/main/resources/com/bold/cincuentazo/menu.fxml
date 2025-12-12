@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #153522;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bold.cincuentazo.controllers.MenuController">
+   <children>
+      <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #153522;" stylesheets="@cincuentazo.css">
+         <children>
+            <Label text="Cincuentazo" textAlignment="CENTER" textFill="WHITE">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="System Bold" size="48.0" />
+               </font>
+            </Label>
+            <Label prefHeight="66.0" prefWidth="459.0" text="El objetivo es no pasar de 50. Juega tus cartas con estrategia y elimina a tus rivales. ¿Cuántos oponentes te atreves a desafiar hoy?" textAlignment="CENTER" textFill="#dddddd" textOverrun="CLIP" wrapText="true">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Pane prefHeight="206.0" prefWidth="540.0" style="-fx-background-color: #182E20;">
+               <VBox.margin>
+                  <Insets left="30.0" right="30.0" />
+               </VBox.margin>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="206.0" prefWidth="540.0" style="-fx-background-color: #182E20;">
+                     <children>
+                        <Label alignment="CENTER" graphicTextGap="5.0" lineSpacing="4.0" prefHeight="40.0" prefWidth="540.0" text="Selecciona oponentes" textAlignment="CENTER" textFill="#dddddd" textOverrun="CLIP" wrapText="true">
+                           <font>
+                              <Font name="System Bold" size="23.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER" prefHeight="89.0" prefWidth="540.0">
+                           <children>
+                              <Button fx:id="btnOneOponent" mnemonicParsing="false" onAction="#onHandleOneOponent" style="-fx-background-color: #101813;" text="1 Oponente" textFill="#0cb93a">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button fx:id="btnTwoOponent" mnemonicParsing="false" onAction="#onHandleTwoOponent" style="-fx-background-color: #101813;" text="2 Oponentes" textFill="#0cb93a">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button fx:id="btnThreeOponent" mnemonicParsing="false" onAction="#onHandleThreeOponent" style="-fx-background-color: #101813;" text="3 Oponentes" textFill="#0cb93a">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                        </HBox>
+                        <Button fx:id="startGame" mnemonicParsing="false" onAction="#onStartGame" prefHeight="45.0" prefWidth="363.0" style="-fx-background-color: #15ec5b;" text="Comenzar partida">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Button>
+                        <Label onMouseClicked="#onShowInstruction" text="Instrucciones" textFill="#c3c3c3">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </Pane>
+            <Label fx:id="errorLabel" text="Error" textFill="#ab0c0c">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </Label>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
