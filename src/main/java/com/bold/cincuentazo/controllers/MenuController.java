@@ -11,6 +11,13 @@ import javafx.scene.input.MouseEvent;
 
 import java.io.IOException;
 
+/**
+ * Menu controller for selecting opponents and starting the game. Also shows
+ * basic instructions and transient error messages.
+ *
+ * @author Daniel Bolivar
+ * @since 2025-12-12
+ */
 public class MenuController {
 
     @FXML
@@ -28,12 +35,23 @@ public class MenuController {
     @FXML
     private Label errorLabel;
 
+    /**
+     * Initializes the menu view state.
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     public void initialize(){
         this.errorLabel.setVisible(false);
         Main.setOponents(null);
     }
 
     @FXML
+    /**
+     * Selects one opponent.
+     * @param event action event
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     void onHandleOneOponent(ActionEvent event) {
         btnTwoOponent.getStyleClass().remove("selected");
         btnThreeOponent.getStyleClass().remove("selected");
@@ -43,6 +61,12 @@ public class MenuController {
     }
 
     @FXML
+    /**
+     * Selects two opponents.
+     * @param event action event
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     void onHandleTwoOponent(ActionEvent event) {
         btnOneOponent.getStyleClass().remove("selected");
         btnTwoOponent.getStyleClass().add("selected");
@@ -51,6 +75,12 @@ public class MenuController {
     }
 
     @FXML
+    /**
+     * Selects three opponents.
+     * @param event action event
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     void onHandleThreeOponent(ActionEvent event) {
         btnOneOponent.getStyleClass().remove("selected");
         btnTwoOponent.getStyleClass().remove("selected");
@@ -60,6 +90,12 @@ public class MenuController {
 
 
     @FXML
+    /**
+     * Starts the game if an opponent count was selected.
+     * @param event action event
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     void onStartGame(ActionEvent event) {
         if(Main.getOponents() == null){
             this.showError("Por favor seleccione la cantidad de oponentes");
@@ -77,6 +113,12 @@ public class MenuController {
     }
 
     @FXML
+    /**
+     * Displays the basic game instructions dialog.
+     * @param event mouse click event
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     void onShowInstruction(MouseEvent event) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Instrucciones - Cincuentazo");
@@ -98,6 +140,12 @@ public class MenuController {
         alert.showAndWait();
     }
 
+    /**
+     * Shows an error message for a few seconds and hides it automatically.
+     * @param msg error text to display
+     * @author Daniel Bolivar
+     * @since 2025-12-12
+     */
     private void showError(String msg){
         this.errorLabel.setText(msg);
         this.errorLabel.setVisible(true);
