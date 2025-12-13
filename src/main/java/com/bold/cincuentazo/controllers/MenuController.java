@@ -4,6 +4,7 @@ import com.bold.cincuentazo.Main;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
@@ -69,7 +70,24 @@ public class MenuController {
 
     @FXML
     void onShowInstruction(MouseEvent event) {
-
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Instrucciones - Cincuentazo");
+        alert.setHeaderText("Reglas básicas del juego");
+        alert.setContentText(
+                "Objetivo: Mantener la suma en mesa <= 50.\n\n" +
+                "Valores:\n" +
+                "- 2–8 y 10: suman su número.\n" +
+                "- 9: no suma ni resta.\n" +
+                "- J, Q, K: restan 10.\n" +
+                "- A: suma 10 si cabe, de lo contrario 1, si no cabe ninguna, no se puede jugar.\n\n" +
+                "Flujo:\n" +
+                "1) Se reparten 4 cartas a cada jugador.\n" +
+                "2) Se pone una carta inicial en la mesa.\n" +
+                "3) En tu turno juegas una carta válida y robas para volver a 4.\n" +
+                "4) Si no tienes jugadas válidas, quedas eliminado.\n" +
+                "5) Gana el último jugador en pie."
+        );
+        alert.showAndWait();
     }
 
     private void showError(String msg){
