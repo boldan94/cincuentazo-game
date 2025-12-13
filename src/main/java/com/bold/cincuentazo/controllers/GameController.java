@@ -423,7 +423,7 @@ public class GameController {
             }catch(Exception e){
                 e.printStackTrace();
             }
-        }, 500);
+        }, 2000 + random.nextInt(2001));
     }
 
     private void deletePlayer(int idx){

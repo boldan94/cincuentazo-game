@@ -60,11 +60,19 @@ public class MenuController {
 
 
     @FXML
-    void onStartGame(ActionEvent event) throws IOException {
+    void onStartGame(ActionEvent event) {
         if(Main.getOponents() == null){
             this.showError("Por favor seleccione la cantidad de oponentes");
         }else{
-            Main.getNavigation().showGame();
+            try {
+                Main.getNavigation().showGame();
+            } catch (IOException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("No se pudo iniciar el juego");
+                alert.setContentText(e.getMessage());
+                alert.showAndWait();
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package com.bold.cincuentazo.navigation;
 
+import com.bold.cincuentazo.exceptions.ViewLoadException;
 import com.bold.cincuentazo.views.GameView;
 import com.bold.cincuentazo.views.MenuView;
 import javafx.scene.Scene;
@@ -23,20 +24,28 @@ public class NavigationManager implements INavigationManager{
     }
 
     @Override
-    public void showMenu() throws IOException {
-        MenuView view = new MenuView();
-        Scene scene = new Scene(view.getView());
-        this.mainStage.setScene(scene);
-        this.mainStage.show();
+    public void showMenu() throws ViewLoadException {
+        try {
+            MenuView view = new MenuView();
+            Scene scene = new Scene(view.getView());
+            this.mainStage.setScene(scene);
+            this.mainStage.show();
+        } catch (IOException e) {
+            throw new ViewLoadException("No se pudo cargar la vista del menú", e);
+        }
     }
 
     @Override
-    public void showGame() throws IOException{
-        GameView view = new GameView();
-        this.mainStage.getScene().setRoot(view.getView());
-        this.mainStage.setHeight(600);
-        this.mainStage.setWidth(750);
-        this.mainStage.show();
+    public void showGame() throws ViewLoadException{
+        try {
+            GameView view = new GameView();
+            this.mainStage.getScene().setRoot(view.getView());
+            this.mainStage.setHeight(600);
+            this.mainStage.setWidth(750);
+            this.mainStage.show();
+        } catch (IOException e) {
+            throw new ViewLoadException("No se pudo cargar la vista del juego", e);
+        }
     }
 
 }
