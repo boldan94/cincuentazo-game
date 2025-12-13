@@ -1,0 +1,7 @@
+module:com.bold.cincuentazo
+com.bold.cincuentazo
+com.bold.cincuentazo.controllers
+com.bold.cincuentazo.exceptions
+com.bold.cincuentazo.models
+com.bold.cincuentazo.navigation
+com.bold.cincuentazo.views
