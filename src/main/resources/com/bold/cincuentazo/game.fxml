@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -9,17 +10,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="600.0" style="-fx-background-color: #153522;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bold.cincuentazo.controllers.GameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="750.0" style="-fx-background-color: #153522;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bold.cincuentazo.controllers.GameController">
    <children>
-      <VBox alignment="TOP_CENTER" layoutX="37.0" style="-fx-background-color: #153522;">
+      <VBox alignment="TOP_CENTER" prefHeight="600.0" prefWidth="750.0" style="-fx-background-color: #153522;">
          <children>
-            <HBox alignment="CENTER" prefHeight="90.0" spacing="100.0">
+            <HBox alignment="CENTER" prefHeight="101.0" prefWidth="404.0" spacing="150.0">
                <children>
                   <VBox alignment="CENTER" prefHeight="200.0">
                      <children>
                         <Label text="Puntos en mesa:" textAlignment="CENTER" textFill="WHITE">
                            <VBox.margin>
-                              <Insets top="10.0" />
+                              <Insets top="5.0" />
                            </VBox.margin>
                            <font>
                               <Font name="System Bold" size="20.0" />
@@ -36,15 +37,15 @@
                      <children>
                         <Label text="Turno jugador:" textAlignment="CENTER" textFill="WHITE">
                            <VBox.margin>
-                              <Insets top="10.0" />
+                              <Insets top="5.0" />
                            </VBox.margin>
                            <font>
                               <Font name="System Bold" size="20.0" />
                            </font>
                         </Label>
-                        <Label fx:id="labelPlayerGame" alignment="CENTER" prefHeight="50.0" text="10" textAlignment="CENTER" textFill="#dddddd" textOverrun="CLIP" wrapText="true">
+                        <Label fx:id="labelPlayerGame" alignment="CENTER" prefHeight="50.0" text="user" textAlignment="CENTER" textFill="#dddddd" textOverrun="CLIP" wrapText="true">
                            <font>
-                              <Font name="System Bold" size="40.0" />
+                              <Font name="System Bold" size="24.0" />
                            </font>
                         </Label>
                      </children>
@@ -54,7 +55,7 @@
                   <Insets bottom="20.0" />
                </padding>
                <VBox.margin>
-                  <Insets top="20.0" />
+                  <Insets top="10.0" />
                </VBox.margin>
             </HBox>
             <Label alignment="CENTER" graphicTextGap="5.0" lineSpacing="4.0" prefHeight="35.0" prefWidth="540.0" text="Carta en mesa" textAlignment="CENTER" textFill="#dddddd" textOverrun="CLIP" wrapText="true">
@@ -62,61 +63,225 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <Pane maxWidth="-Infinity" minWidth="-Infinity" prefWidth="80.0">
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
                <children>
-                  <Label fx:id="labelCardTable" alignment="CENTER" minHeight="-Infinity" prefHeight="110.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="35.0" />
-                     </font>
-                     <padding>
-                        <Insets bottom="15.0" right="15.0" top="15.0" />
-                     </padding>
-                  </Label>
-                  <ImageView fx:id="imageCardTable" fitHeight="30.0" fitWidth="30.0" layoutX="45.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true" />
+                  <VBox prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="89.0" prefWidth="540.0" spacing="15.0">
+                           <children>
+                              <Label fx:id="computer1" alignment="CENTER" prefHeight="24.0" prefWidth="100.0" text="Computer 1" textFill="#f8f8f8" textOverrun="CLIP">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <VBox fx:id="cardsComputer1" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="60.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="20.0" />
+                           </padding>
+                        </HBox>
+                        <HBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="89.0" prefWidth="540.0" spacing="15.0">
+                           <children>
+                              <Label fx:id="computer3" alignment="CENTER" prefHeight="24.0" prefWidth="100.0" text="Computer 3" textFill="#f8f8f8" textOverrun="CLIP">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <VBox fx:id="cardsComputer3" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="60.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="20.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Pane maxWidth="-Infinity" minWidth="-Infinity" prefWidth="80.0">
+                     <children>
+                        <Label fx:id="labelCardTable" alignment="CENTER" minHeight="-Infinity" prefHeight="110.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="35.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </Label>
+                        <ImageView fx:id="imageCardTable" fitHeight="30.0" fitWidth="30.0" layoutX="48.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <VBox layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="200.0">
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="89.0" prefWidth="540.0" spacing="15.0">
+                           <children>
+                              <Label fx:id="computer2" alignment="CENTER" prefHeight="24.0" prefWidth="100.0" text="Computer 2" textFill="#f8f8f8" textOverrun="CLIP">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                              <VBox fx:id="cardsComputer2" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="60.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ImageView fitHeight="80.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/card.png" />
+                                             </image>
+                                          </ImageView>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="20.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
                </children>
-            </Pane>
+            </HBox>
             <Label alignment="CENTER" graphicTextGap="5.0" lineSpacing="4.0" prefHeight="40.0" prefWidth="540.0" text="Tus cartas:" textAlignment="CENTER" textFill="#dddddd" textOverrun="CLIP" wrapText="true">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
                <VBox.margin>
-                  <Insets top="30.0" />
+                  <Insets top="8.0" />
                </VBox.margin>
             </Label>
             <HBox alignment="CENTER" prefHeight="89.0" prefWidth="540.0" spacing="15.0">
                <children>
-                  <Label fx:id="labelHandOne" alignment="CENTER" minHeight="-Infinity" onMouseClicked="#onCardSelectedOne" prefHeight="120.0" prefWidth="85.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="35.0" />
-                     </font>
-                     <padding>
-                        <Insets bottom="20.0" right="15.0" top="20.0" />
-                     </padding>
-                  </Label>
-                  <Label fx:id="labelHandTwo" alignment="CENTER" minHeight="-Infinity" onMouseClicked="#onCardSelectedTwo" prefHeight="120.0" prefWidth="85.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="35.0" />
-                     </font>
-                     <padding>
-                        <Insets bottom="20.0" right="15.0" top="20.0" />
-                     </padding>
-                  </Label>
-                  <Label fx:id="labelHandThree" alignment="CENTER" minHeight="-Infinity" onMouseClicked="#onCardSelectedThree" prefHeight="120.0" prefWidth="85.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="35.0" />
-                     </font>
-                     <padding>
-                        <Insets bottom="20.0" right="15.0" top="20.0" />
-                     </padding>
-                  </Label>
-                  <Label fx:id="labelHandFour" alignment="CENTER" minHeight="-Infinity" onMouseClicked="#onCardSelectedFour" prefHeight="120.0" prefWidth="85.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="35.0" />
-                     </font>
-                     <padding>
-                        <Insets bottom="20.0" right="15.0" top="20.0" />
-                     </padding>
-                  </Label>
+                  <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" prefWidth="80.0">
+                     <children>
+                        <Label fx:id="labelHandOne" alignment="CENTER" onMouseClicked="#onCardSelectedOne" prefHeight="120.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="35.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </Label>
+                        <ImageView fx:id="imageCardHandOne" fitHeight="30.0" fitWidth="30.0" layoutX="48.0" layoutY="45.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" prefWidth="80.0">
+                     <children>
+                        <Label fx:id="labelHandTwo" alignment="CENTER" onMouseClicked="#onCardSelectedTwo" prefHeight="120.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="35.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </Label>
+                        <ImageView fx:id="imageCardHandTwo" fitHeight="30.0" fitWidth="30.0" layoutX="48.0" layoutY="45.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" prefWidth="80.0">
+                     <children>
+                        <Label fx:id="labelHandThree" alignment="CENTER" onMouseClicked="#onCardSelectedThree" prefHeight="120.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="35.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </Label>
+                        <ImageView fx:id="imageCardHandThree" fitHeight="30.0" fitWidth="30.0" layoutX="48.0" layoutY="45.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" prefWidth="80.0">
+                     <children>
+                        <Label fx:id="labelHandFour" alignment="CENTER" onMouseClicked="#onCardSelectedFour" prefHeight="120.0" prefWidth="80.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 6; -fx-border-color: #0cb93a; -fx-border-width: 2; -fx-border-radius: 5;" text="K *" textAlignment="CENTER">
+                           <font>
+                              <Font name="System Bold" size="35.0" />
+                           </font>
+                           <padding>
+                              <Insets bottom="15.0" right="15.0" top="15.0" />
+                           </padding>
+                        </Label>
+                        <ImageView fx:id="imageCardHandFour" fitHeight="30.0" fitWidth="30.0" layoutX="48.0" layoutY="45.0" onMouseClicked="#onCardSelectedFour" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
                </children>
                <padding>
                   <Insets bottom="20.0" />

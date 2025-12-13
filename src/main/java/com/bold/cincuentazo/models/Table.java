@@ -8,7 +8,7 @@ public class Table {
     private Integer pointOnTable = 0;
 
     public void generateCards(){
-        String[] types = {"corazon", "diamante", "picas", "trebol"};
+        String[] types = {"corazon", "diamante", "pica", "trebol"};
         String[] values = {"A",  "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
 
         for(int i = 0; i < types.length; i++){

@@ -23,18 +23,30 @@ public class Deck {
         cards.add(card);
     }
 
-    public void  returnCard(List<Card> cards){
-        cards.addAll(cards);
+    public void returnCard(List<Card> returned){
+        this.cards.addAll(returned);
     }
 
     public void printCards(){
         for (Card card : cards){
-            System.out.print(card.getSuit() + " " + card.getValue() + ", ");
+            System.out.print(card.getValue() + card.getSuit().substring(0,1) +", ");
         }
     }
 
     public void shuffle(){
         Collections.shuffle(cards);
+    }
+
+    public List<Card> getAll(){
+        return new ArrayList<>(cards);
+    }
+
+    public int size(){
+        return cards.size();
+    }
+
+    public Card get(int index){
+        return cards.get(index);
     }
 
 }

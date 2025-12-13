@@ -1,6 +1,7 @@
 package com.bold.cincuentazo.controllers;
 
 import com.bold.cincuentazo.Main;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -74,6 +75,11 @@ public class MenuController {
     private void showError(String msg){
         this.errorLabel.setText(msg);
         this.errorLabel.setVisible(true);
-        // colocar timesr de 3 segundos con un hilo para luego ocultar el mensaje sin bloquear la interfaz
+        // implementacion de thread
+        // coloco timer de 3 segundos con un hilo para luego ocultar el mensaje sin bloquear la interfaz
+        TaskController taskController = new TaskController();
+        taskController.startTask(()->{
+            this.errorLabel.setVisible(false);
+        }, 3000);
     }
 }

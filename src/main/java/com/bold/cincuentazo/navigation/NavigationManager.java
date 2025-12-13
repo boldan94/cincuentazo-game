@@ -34,10 +34,9 @@ public class NavigationManager implements INavigationManager{
     public void showGame() throws IOException{
         GameView view = new GameView();
         this.mainStage.getScene().setRoot(view.getView());
-        this.mainStage.setHeight(500);
-        this.mainStage.setWidth(600);
+        this.mainStage.setHeight(600);
+        this.mainStage.setWidth(750);
         this.mainStage.show();
     }
-
 
 }
